@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="auth-container">
+    <div class="auth-card">
+        <h2>Поповнення гаманця</h2>
+        <form method="post">
+            <p style="font-size: 0.9rem; color: #bbb;">Введіть суму, на яку хочете поповнити баланс:</p>
+            <input type="number" name="amount" placeholder="Наприклад: 500" min="1" required>
+            <button type="submit">Поповнити баланс</button>
+        </form>
+        <a href="/" style="display: block; text-align: center; margin-top: 15px; color: #888; text-decoration: none;">Скасувати</a>
+    </div>
+</div>
+{% endblock %}

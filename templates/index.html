@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="content-wrapper">
+    <h1>Всі ігри</h1>
+    <form method="get" style="margin-bottom: 30px;">
+        <input type="text" name="search" placeholder="Пошук..." style="padding: 8px; background: #101822; color: white; border: 1px solid #000;">
+        <button type="submit" style="padding: 8px 15px; background: var(--accent-blue); border: none; color: white;">Знайти</button>
+    </form>
+
+    <div class="grid">
+    {% for game in games %}
+        <div class="card">
+            <small style="color: var(--accent-blue)">{{ game.genre }}</small>
+            <h2>{{ game.name }}</h2>
+            <div class="price">{{ game.price }} грн</div>
+            <a href="/add/{{ game.id }}" class="btn-buy">Додати в кошик</a>
+        </div>
+    {% endfor %}
+    </div>
+</div>
+{% endblock %}

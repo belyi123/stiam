@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="auth-container">
+    <div class="auth-card">
+        <h2>Вхід у магазин</h2>
+        <form method="post" action="/login">
+            <input type="text" name="username" placeholder="Ваш логін" required>
+            <input type="password" name="password" placeholder="Ваш пароль" required>
+            <button type="submit">Увійти</button>
+        </form>
+
+        {# Блок повідомлень про помилки #}
+        {% with messages = get_flashed_messages() %}
+          {% if messages %}
+            {% for message in messages %}
+              <p style="color: #ff4444; margin-top: 15px; text-align: center; font-weight: bold;">{{ message }}</p>
+            {% endfor %}
+          {% endif %}
+        {% endwith %}
+
+        <p style="margin-top: 20px; text-align: center; font-size: 0.9rem;">
+            Немає акаунта? <a href="/register" style="color: var(--accent-blue);">Зареєструватися</a>
+        </p>
+    </div>
+</div>
+{% endblock %}

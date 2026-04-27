@@ -1,0 +1,78 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="content-wrapper">
+    <h1>Моя бібліотека</h1>
+
+    {% if achievements %}
+    <div style="background: #1b2838; padding: 15px; border-radius: 8px; margin-bottom: 30px; border: 1px solid #66c0f4;">
+        <h3 style="margin-top:0; font-size: 12px; color: #888;">ВАШІ ДОСЯГНЕННЯ</h3>
+        <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+            {% for ach in achievements %}
+            <div style="background: #2a3f5a; padding: 5px 12px; border-radius: 15px; font-size: 14px; color: white;">
+                {{ ach.icon }} {{ ach.name }}
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+    {% endif %}
+
+    <div id="prank-screen" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:black; z-index:10000; flex-direction:column; justify-content:center; align-items:center;">
+        <div class="loader" style="border:8px solid #f3f3f3; border-top:8px solid #66c0f4; border-radius:50%; width:60px; height:60px; animation:spin 1s linear infinite;"></div>
+        <h2 id="prank-text" style="color:white; margin-top:20px;">Завантаження...</h2>
+    </div>
+
+    <div id="context-menu" style="display:none; position:fixed; background:#1b2838; border:1px solid #444; z-index:1000; width:150px; box-shadow: 0 4px 10px rgba(0,0,0,0.5);">
+        <div id="menu-launch" style="padding:10px; cursor:pointer; color:white; border-bottom:1px solid #333;">Запустити</div>
+        <div id="menu-delete" style="padding:10px; cursor:pointer; color:#ff4444;">Видалити</div>
+    </div>
+
+    <div class="grid">
+        {% for game in games %}
+        <div class="card game-card" data-id="{{ game.id }}" data-name="{{ game.name }}" style="cursor: pointer;">
+            <h2>{{ game.name }}</h2>
+            <button class="btn-buy" onclick="startPrank('{{ game.name }}')" style="background:#66c0f4">Грати</button>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+
+<style>
+    #context-menu div:hover { background: #2a3f5a; }
+    @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+</style>
+
+<script>
+let currentId = null;
+let currentName = null;
+const menu = document.getElementById('context-menu');
+
+document.querySelectorAll('.game-card').forEach(card => {
+    card.addEventListener('contextmenu', function(e) {
+        e.preventDefault();
+        currentId = this.getAttribute('data-id');
+        currentName = this.getAttribute('data-name');
+        menu.style.display = 'block';
+        menu.style.left = e.pageX + 'px';
+        menu.style.top = e.pageY + 'px';
+    });
+});
+
+window.addEventListener('click', () => { menu.style.display = 'none'; });
+
+document.getElementById('menu-launch').onclick = () => { if(currentName) startPrank(currentName); };
+document.getElementById('menu-delete').onclick = () => {
+    if(currentId && confirm('Видалити гру з бібліотеки?')) window.location.href = '/library/delete/' + currentId;
+};
+
+function startPrank(name) {
+    const s = document.getElementById('prank-screen');
+    const t = document.getElementById('prank-text');
+    s.style.display = 'flex';
+    setTimeout(() => { t.innerText = "Синхронізація..."; }, 1000);
+    setTimeout(() => {
+        s.style.background = "#900";
+        t.innerHTML = "<h1 style='color:white;'>ACCES DENIED</h1><p>Вас забанено чітером!</p>";
+    }, 3000);
+}
+</script>
+{% endblock %}

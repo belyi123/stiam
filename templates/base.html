@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html>
+<head><link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}"></head>
+<body>
+<nav>
+    <a href="/">Магазин</a>
+    <a href="/library">Бібліотека</a>
+    <a href="/cart">Кошик</a>
+    <div style="margin-left: auto; display: flex; gap: 20px; align-items: center;">
+        {% if current_user.is_authenticated %}
+            <a href="/deposit" style="color: #a4d007;">Гаманець: {{ current_user.balance }} грн</a>
+            <span style="color: var(--blue)">{{ current_user.username }}</span>
+            <a href="/logout" style="font-size: 12px; opacity: 0.6;">Вийти</a>
+        {% else %}
+            <a href="/login">Увійти</a> | <a href="/register">Реєстрація</a>
+        {% endif %}
+    </div>
+</nav>
+{% block content %}{% endblock %}
+</body>
+</html>
